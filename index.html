@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheldon AI</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="new-chat">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h1 class="brand">Sheldon AI</h1>
+        </div>
+
+        <button type="button" class="new-chat-button" id="newChatButton">
+            <span class="new-chat-icon">
+                <svg class="icon" width="20" height="20" aria-hidden="true"><path d="M10 4V16M4 10H16"></path></svg>
+            </span>
+            New chat
+        </button>
+
+        <nav class="chat-navigation" aria-labelledby="chatListTitle">
+            <h2 class="chat-list-title" id="chatListTitle">Chats</h2>
+            <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
+        </nav>
+    </aside>
+
+    <main class="chat-area">
+        <div class="chat-content" id="chatContent">
+            <div class="start-panel">
+                <div>
+                    <h2 class="start-title">What would you like to know?</h2>
+                    <p class="start-text">Ask a question or add a file.</p>
+                </div>
+            </div>
+        </div>
+
+        <form class="question-form" id="questionForm">
+            <textarea class="question-input" id="questionInput" rows="1" placeholder="Write a message" aria-label="Your message"></textarea>
+        </form>
+    </main>
+
+</body>
+
+</html>
