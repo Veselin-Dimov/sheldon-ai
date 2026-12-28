@@ -13,23 +13,24 @@
 <body class="account-page">
 
     <main class="account-panel">
-        <form id="accountForm">
+        <form id="accountForm" method="post" novalidate>
             <p class="brand">Sheldon AI</p>
             <h1 class="account-title">Welcome back</h1>
 
             <label for="emailInput">Email</label>
-            <input type="email" class="form-input" id="emailInput" name="email" autocomplete="email">
+            <input type="email" class="form-input" id="emailInput" name="email" autocomplete="email" pattern=".+@.+\..{2,}" aria-describedby="emailError" required>
             <p class="form-error" id="emailError"></p>
 
             <label for="passwordInput">Password</label>
-            <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="current-password">
+            <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="current-password" aria-describedby="passwordError" required>
             <p class="form-error" id="passwordError"></p>
 
-            <button type="button" class="account-submit-button main-button" id="accountSubmitButton">Log in</button>
+            <button type="submit" class="account-submit-button main-button" id="accountSubmitButton">Log in</button>
             <p class="account-switch">No account yet? <a class="account-link" href="signup.html">Sign up</a></p>
         </form>
     </main>
 
+    <script src="js/accountForm.js"></script>
 </body>
 
 </html>

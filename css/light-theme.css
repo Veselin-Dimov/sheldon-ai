@@ -40,6 +40,10 @@ body {
   border-color: #8f86cf;
 }
 
+.form-input[aria-invalid="true"] {
+  border-color: #9c1238;
+}
+
 .account-button:hover {
   background-color: #c3bfe6;
 }

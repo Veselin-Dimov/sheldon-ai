@@ -37,6 +37,10 @@
   font-size: 14px;
 }
 
+.form-input[aria-invalid="true"] {
+  border-color: #ff6b88;
+}
+
 .form-error {
   min-height: 21px;
   margin: 4px 0 8px;
