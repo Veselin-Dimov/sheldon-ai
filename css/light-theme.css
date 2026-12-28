@@ -39,6 +39,15 @@ body {
   color: #3d3766;
 }
 
+.icon-button:hover {
+  background-color: #a08cce;
+}
+
+.chat-item:hover,
+.open-chat {
+  background-color: #ae9cd6;
+}
+
 .message-document {
   background-color: #c3bfe6;
 }
