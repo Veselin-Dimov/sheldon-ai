@@ -17,14 +17,12 @@
         </div>
 
         <button type="button" class="new-chat-button" id="newChatButton">
-            <span class="new-chat-icon">
-                <svg class="icon" width="20" height="20" aria-hidden="true"><path d="M10 4V16M4 10H16"></path></svg>
-            </span>
+            <span class="new-chat-icon">+</span>
             New chat
         </button>
 
-        <nav class="chat-navigation" aria-labelledby="chatListTitle">
-            <h2 class="chat-list-title" id="chatListTitle">Chats</h2>
+        <nav class="chat-navigation" aria-label="Chats">
+            <h2 class="chat-list-title">Chats</h2>
             <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
             <ul class="chat-list" id="chatList"></ul>
         </nav>
@@ -53,15 +51,33 @@
         </form>
     </main>
 
+    <dialog class="dialog" id="renameDialog" aria-label="Rename chat">
+        <form method="dialog" id="renameForm">
+            <h2 class="dialog-title">Rename chat</h2>
+            <input type="text" class="form-input" id="renameInput" minlength="3" aria-label="Chat name" required>
+            <div class="dialog-actions">
+                <button type="button" class="dialog-button" id="cancelRenameButton">Cancel</button>
+                <button type="submit" class="dialog-button main-button">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="dialog" id="deleteDialog" aria-label="Delete chat">
+        <form method="dialog" id="deleteForm">
+            <h2 class="dialog-title">Delete chat?</h2>
+            <p class="dialog-text"><strong id="deletedChatTitle"></strong> will be deleted with all its messages.</p>
+            <div class="dialog-actions">
+                <button type="button" class="dialog-button" id="cancelDeleteButton">Cancel</button>
+                <button type="submit" class="dialog-button delete-button">Delete</button>
+            </div>
+        </form>
+    </dialog>
+
     <template id="chatTemplate">
         <li class="chat-item">
             <button type="button" class="chat-button"></button>
-            <button type="button" class="icon-button chat-action" aria-label="Rename chat">
-                <svg class="icon" width="20" height="20" aria-hidden="true"><path d="M4 16L5 12L13 4L16 7L8 15Z"></path></svg>
-            </button>
-            <button type="button" class="icon-button chat-action" aria-label="Delete chat">
-                <svg class="icon" width="20" height="20" aria-hidden="true"><path d="M5 5L15 15M15 5L5 15"></path></svg>
-            </button>
+            <button type="button" class="icon-button chat-action" aria-label="Rename chat">✎</button>
+            <button type="button" class="icon-button chat-action" aria-label="Delete chat">×</button>
         </li>
     </template>
 
