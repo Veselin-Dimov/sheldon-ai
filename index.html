@@ -43,12 +43,25 @@
                     <p class="start-text">Ask a question or add a file.</p>
                 </div>
             </div>
+
+            <div class="message-list" id="messageList"></div>
         </div>
 
         <form class="question-form" id="questionForm">
             <textarea class="question-input" id="questionInput" rows="1" placeholder="Write a message" aria-label="Your message"></textarea>
         </form>
     </main>
+
+    <template id="messageTemplate">
+        <div class="message">
+            <p class="message-text"></p>
+            <time class="message-time"></time>
+        </div>
+    </template>
+
+    <template id="documentTemplate">
+        <a class="message-document">Open PDF file</a>
+    </template>
 
 </body>
 

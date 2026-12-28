@@ -31,6 +31,22 @@ body {
   color: #3d3766;
 }
 
+.request-message {
+  background-color: #dcdcf3;
+}
+
+.message-time {
+  color: #3d3766;
+}
+
+.message-document {
+  background-color: #c3bfe6;
+}
+
+.message-document:hover {
+  background-color: #aea8dc;
+}
+
 .account-panel {
   border-color: rgba(255, 255, 255, 0.6);
   background-color: rgba(255, 255, 255, 0.4);
