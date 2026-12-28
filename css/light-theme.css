@@ -1,0 +1,32 @@
+html {
+  color-scheme: light;
+  scrollbar-color: #5a4fb8 transparent;
+}
+
+body {
+  background: linear-gradient(135deg, #d3bdf0 20%, #a9cdf3 90%);
+  color: #1f1a3d;
+}
+
+.sidebar {
+  background-color: #beafdf;
+}
+
+.new-chat-button:hover {
+  background-color: #ae9cd6;
+}
+
+.question-form {
+  background-color: #dcdcf3;
+}
+
+:focus-visible,
+.question-form:has(.question-input:focus) {
+  outline-color: #5a4fb8;
+}
+
+.chat-list-empty,
+.start-text,
+.question-input::placeholder {
+  color: #3d3766;
+}
