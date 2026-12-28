@@ -40,6 +40,10 @@ body {
   border-color: #8f86cf;
 }
 
+.account-button:hover {
+  background-color: #c3bfe6;
+}
+
 .form-hint {
   color: #3d3766;
 }
