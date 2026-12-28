@@ -40,6 +40,10 @@ body {
   border-color: #8f86cf;
 }
 
+.form-hint {
+  color: #3d3766;
+}
+
 .form-error {
   color: #9c1238;
 }

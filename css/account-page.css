@@ -14,7 +14,8 @@
 }
 
 .account-panel .brand,
-.account-title {
+.account-title,
+.account-switch {
   text-align: center;
 }
 
@@ -23,6 +24,17 @@
   font-size: 34px;
   line-height: 1.1;
   text-wrap: balance;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.form-hint {
+  color: #dcd9f5;
+  font-size: 14px;
 }
 
 .form-error {
@@ -37,5 +49,13 @@
   margin-top: 8px;
   padding: 12px;
   border-radius: 28px;
+  font-weight: bold;
+}
+
+.account-switch {
+  margin-top: 20px;
+}
+
+.account-link {
   font-weight: bold;
 }
