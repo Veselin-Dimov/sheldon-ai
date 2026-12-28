@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in - Sheldon AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/account-page.css">
+    <link rel="stylesheet" href="css/light-theme.css" media="(prefers-color-scheme: light)">
+</head>
+
+<body class="account-page">
+
+    <main class="account-panel">
+        <form id="accountForm">
+            <p class="brand">Sheldon AI</p>
+            <h1 class="account-title">Welcome back</h1>
+
+            <label for="emailInput">Email</label>
+            <input type="email" class="form-input" id="emailInput" name="email" autocomplete="email">
+            <p class="form-error" id="emailError"></p>
+
+            <label for="passwordInput">Password</label>
+            <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="current-password">
+            <p class="form-error" id="passwordError"></p>
+
+            <button type="button" class="account-submit-button main-button" id="accountSubmitButton">Log in</button>
+        </form>
+    </main>
+
+</body>
+
+</html>

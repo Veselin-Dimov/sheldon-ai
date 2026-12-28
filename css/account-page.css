@@ -1,0 +1,41 @@
+.account-page {
+  height: auto;
+  min-height: 100dvh;
+}
+
+.account-panel {
+  width: 100%;
+  max-width: 440px;
+  margin: auto;
+  padding: 40px 48px;
+  border: 1px solid rgba(203, 183, 255, 0.35);
+  border-radius: 28px;
+  background-color: rgba(150, 110, 255, 0.22);
+}
+
+.account-panel .brand,
+.account-title {
+  text-align: center;
+}
+
+.account-title {
+  margin: 8px 0 28px;
+  font-size: 34px;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.form-error {
+  min-height: 21px;
+  margin: 4px 0 8px;
+  color: #ffc4cf;
+  font-size: 14px;
+}
+
+.account-submit-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: 28px;
+  font-weight: bold;
+}

@@ -84,8 +84,6 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #b79cff, #6fb1ff);
-  color: #17103a;
 }
 
 .chat-navigation {
@@ -189,4 +187,31 @@ button {
 
 .question-input::placeholder {
   color: #cbc8ea;
+}
+
+.form-input {
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 16px;
+  border: 2px solid #b9b4ea;
+  border-radius: 12px;
+  color-scheme: light;
+  background-color: #f3f1fc;
+  color: #1f1a3d;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.form-input:focus-visible {
+  outline-offset: 0;
+}
+
+.main-button,
+.new-chat-icon {
+  background: linear-gradient(135deg, #b79cff, #6fb1ff);
+  color: #17103a;
+}
+
+.main-button:hover {
+  background: linear-gradient(135deg, #cbb7ff, #95c6ff);
 }
