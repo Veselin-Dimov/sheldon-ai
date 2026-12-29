@@ -30,7 +30,7 @@ function getEmailError(input) {
         return "Check the dots in the email.";
     }
 
-    if (emailName.length > 64 || email.length > 254) {
+    if (emailName.length > 64) {
         return "The email is too long.";
     }
 
@@ -56,8 +56,8 @@ function getPasswordError(input) {
         return "Use at least 8 characters.";
     }
 
-    if (password.length > 72) {
-        return "Use no more than 72 characters.";
+    if (password.length > 40) {
+        return "Use no more than 40 characters.";
     }
 
     if (!/[A-Z]/.test(password)) {
