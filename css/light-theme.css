@@ -25,6 +25,7 @@ body {
 }
 
 .chat-list-empty,
+.message-list-empty,
 .start-text,
 .question-input::placeholder {
   color: #3d3766;

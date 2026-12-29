@@ -13,6 +13,12 @@ function logOut() {
     window.location.href = "login.html";
 }
 
+function reloadAfterReturn(event) {
+    if (event.persisted) {
+        window.location.reload();
+    }
+}
+
 showAccountButtons();
 logoutButton.addEventListener("click", logOut);
-window.addEventListener("pageshow", showAccountButtons);
+window.addEventListener("pageshow", reloadAfterReturn);

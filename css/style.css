@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scrollbar-color: #8583d6 transparent;
 }
@@ -248,6 +252,11 @@ a {
   flex-direction: column;
   gap: 24px;
   padding-bottom: 12px;
+}
+
+.message-list-empty {
+  color: #cbc8ea;
+  text-align: center;
 }
 
 .message {
