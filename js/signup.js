@@ -1,4 +1,26 @@
+const repeatPasswordInput = document.getElementById("repeatPasswordInput");
+const repeatPasswordError = document.getElementById("repeatPasswordError");
 const confirmEmailDialog = document.getElementById("confirmEmailDialog");
+
+function getRepeatPasswordError() {
+    if (repeatPasswordInput.value === "") {
+        return "Repeat your password.";
+    }
+
+    if (repeatPasswordInput.value !== passwordInput.value) {
+        return "The passwords don't match.";
+    }
+
+    return "";
+}
+
+function showRepeatPasswordError() {
+    showInputError(repeatPasswordInput, repeatPasswordError, getRepeatPasswordError());
+}
+
+function clearRepeatPasswordError() {
+    showInputError(repeatPasswordInput, repeatPasswordError, "");
+}
 
 function showDataError(error) {
     if (error.loc.includes("email")) {
@@ -9,6 +31,11 @@ function showDataError(error) {
 }
 
 async function sendAccount(account) {
+    if (getRepeatPasswordError() !== "") {
+        repeatPasswordInput.focus();
+        return;
+    }
+
     const response = await sendRequest("POST", "/auth/signup", account);
 
     if (response.status === 409) {
@@ -38,4 +65,8 @@ function openLoginPage() {
     window.location.href = "login.html";
 }
 
+accountForm.addEventListener("submit", showRepeatPasswordError);
+repeatPasswordInput.addEventListener("change", showRepeatPasswordError);
+repeatPasswordInput.addEventListener("input", clearRepeatPasswordError);
+passwordInput.addEventListener("input", clearRepeatPasswordError);
 confirmEmailDialog.addEventListener("close", openLoginPage);

@@ -28,6 +28,10 @@
             <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="new-password" minlength="8" aria-describedby="passwordHint passwordError" required>
             <p class="form-error" id="passwordError"></p>
 
+            <label for="repeatPasswordInput">Repeat password</label>
+            <input type="password" class="form-input" id="repeatPasswordInput" autocomplete="new-password" aria-describedby="repeatPasswordError" required>
+            <p class="form-error" id="repeatPasswordError"></p>
+
             <p class="account-error" id="accountError" role="alert" hidden></p>
             <button type="submit" class="account-submit-button main-button" id="accountSubmitButton">Sign up</button>
             <p class="account-switch">Have an account? <a class="account-link" href="login.html">Log in</a></p>
