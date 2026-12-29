@@ -1,11 +1,12 @@
 const loginButton = document.getElementById("loginButton");
 const signupButton = document.getElementById("signupButton");
+const profile = document.getElementById("profile");
 const logoutButton = document.getElementById("logoutButton");
 
 function showAccountButtons() {
     loginButton.hidden = isLoggedIn();
     signupButton.hidden = isLoggedIn();
-    logoutButton.hidden = !isLoggedIn();
+    profile.hidden = !isLoggedIn();
 }
 
 function logOut() {

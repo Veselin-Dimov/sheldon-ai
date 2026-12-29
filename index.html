@@ -33,7 +33,13 @@
             <p class="chat-title" id="chatTitle"></p>
             <a class="account-button" id="loginButton" href="login.html">Log in</a>
             <a class="account-button main-button" id="signupButton" href="signup.html">Sign up</a>
-            <button type="button" class="account-button" id="logoutButton" hidden>Log out</button>
+            <div class="profile" id="profile" hidden>
+                <button type="button" class="profile-button" id="profileButton" aria-label="Profile" aria-expanded="false">…</button>
+                <div class="profile-menu" id="profileMenu" hidden>
+                    <p class="profile-email" id="profileEmail"></p>
+                    <button type="button" class="profile-menu-button" id="logoutButton">Log out</button>
+                </div>
+            </div>
         </header>
 
         <div class="chat-content" id="chatContent">
@@ -121,6 +127,7 @@
     <script src="js/messageList.js"></script>
     <script src="js/chatDeletion.js"></script>
     <script src="js/chatList.js"></script>
+    <script src="js/profileMenu.js"></script>
     <script src="js/questionForm.js"></script>
 </body>
 

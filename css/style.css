@@ -195,6 +195,51 @@ a {
   background-color: #443f80;
 }
 
+.profile {
+  position: relative;
+}
+
+.profile-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  width: 260px;
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 20px;
+  background-color: #38336f;
+  box-shadow: 0 8px 24px rgba(10, 6, 24, 0.4);
+}
+
+.profile-email {
+  padding: 8px 12px;
+  color: #cbc8ea;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.profile-menu-button {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.profile-menu-button:hover {
+  background-color: #4d4891;
+}
+
 .chat-content {
   flex: 1;
   margin-bottom: 12px;
@@ -420,13 +465,15 @@ a {
 
 .main-button,
 .send-button,
+.profile-button,
 .new-chat-icon {
   background: linear-gradient(135deg, #b79cff, #6fb1ff);
   color: #17103a;
 }
 
 .main-button:hover,
-.send-button:hover {
+.send-button:hover,
+.profile-button:hover {
   background: linear-gradient(135deg, #cbb7ff, #95c6ff);
 }
 

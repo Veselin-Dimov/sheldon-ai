@@ -31,10 +31,12 @@ body {
   color: #3d3766;
 }
 
-.request-message {
+.request-message,
+.profile-menu {
   background-color: #dcdcf3;
 }
 
+.profile-email,
 .message-time {
   color: #3d3766;
 }
@@ -75,7 +77,8 @@ body {
 }
 
 .dialog-button:hover,
-.account-button:hover {
+.account-button:hover,
+.profile-menu-button:hover {
   background-color: #c3bfe6;
 }
 
