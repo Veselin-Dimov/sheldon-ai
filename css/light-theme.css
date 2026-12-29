@@ -82,7 +82,8 @@ body {
   color: #3d3766;
 }
 
-.form-error {
+.form-error,
+.account-error {
   color: #9c1238;
 }
 

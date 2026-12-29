@@ -31,8 +31,9 @@
     <main class="chat-area">
         <header class="chat-header">
             <p class="chat-title" id="chatTitle"></p>
-            <a class="account-button" href="login.html">Log in</a>
-            <a class="account-button main-button" href="signup.html">Sign up</a>
+            <a class="account-button" id="loginButton" href="login.html">Log in</a>
+            <a class="account-button main-button" id="signupButton" href="signup.html">Sign up</a>
+            <button type="button" class="account-button" id="logoutButton" hidden>Log out</button>
         </header>
 
         <div class="chat-content" id="chatContent">
@@ -92,6 +93,8 @@
         <a class="message-document">Open PDF file</a>
     </template>
 
+    <script src="js/tokens.js"></script>
+    <script src="js/accountButtons.js"></script>
 </body>
 
 </html>

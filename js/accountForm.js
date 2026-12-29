@@ -3,10 +3,17 @@ const emailInput = document.getElementById("emailInput");
 const emailError = document.getElementById("emailError");
 const passwordInput = document.getElementById("passwordInput");
 const passwordError = document.getElementById("passwordError");
+const accountError = document.getElementById("accountError");
+const accountSubmitButton = document.getElementById("accountSubmitButton");
 
 function showInputError(input, errorText, message) {
     errorText.textContent = message;
     input.classList.toggle("wrong-input", message !== "");
+}
+
+function showAccountError(message) {
+    accountError.textContent = message;
+    accountError.hidden = message === "";
 }
 
 function isAccountFormValid() {
@@ -29,9 +36,24 @@ function isAccountFormValid() {
     return true;
 }
 
-function submitAccountForm(event) {
+async function submitAccountForm(event) {
     event.preventDefault();
-    isAccountFormValid();
+    showAccountError("");
+
+    if (!isAccountFormValid()) {
+        return;
+    }
+
+    accountSubmitButton.disabled = true;
+
+    try {
+        await sendAccount({ email: emailInput.value, password: passwordInput.value });
+    } catch (error) {
+        console.error(error);
+        showAccountError("The server is not available. Try again later.");
+    }
+
+    accountSubmitButton.disabled = false;
 }
 
 accountForm.addEventListener("submit", submitAccountForm);

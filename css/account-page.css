@@ -15,7 +15,9 @@
 
 .account-panel .brand,
 .account-title,
-.account-switch {
+.account-error,
+.account-switch,
+.confirm-dialog {
   text-align: center;
 }
 
@@ -47,6 +49,11 @@
   font-size: 14px;
 }
 
+.account-error {
+  margin-bottom: 8px;
+  color: #ffc4cf;
+}
+
 .account-submit-button {
   width: 100%;
   margin-top: 8px;
@@ -55,10 +62,23 @@
   font-weight: bold;
 }
 
+.account-submit-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .account-switch {
   margin-top: 20px;
 }
 
 .account-link {
   font-weight: bold;
+}
+
+.confirm-dialog {
+  background-color: #4a35a0;
+}
+
+.confirm-dialog .account-submit-button {
+  margin-top: 24px;
 }
