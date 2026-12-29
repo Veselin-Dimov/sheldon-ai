@@ -48,7 +48,7 @@ a {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
   border-radius: 50%;
   font-size: 24px;
 }
@@ -99,7 +99,7 @@ a {
   align-items: center;
   width: 28px;
   height: 28px;
-  padding-bottom: 4px;
+  padding-bottom: 5px;
   border-radius: 50%;
   font-size: 26px;
   line-height: 1;
@@ -382,6 +382,16 @@ a {
 
 .dialog-text {
   overflow-wrap: anywhere;
+}
+
+.dialog-error {
+  margin-top: 12px;
+  color: #ffb3c1;
+}
+
+.dialog-button:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .form-input {

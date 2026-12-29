@@ -87,9 +87,10 @@
         <form method="dialog" id="deleteForm">
             <h2 class="dialog-title">Delete chat?</h2>
             <p class="dialog-text"><strong id="deletedChatTitle"></strong> will be deleted with all its messages.</p>
+            <p class="dialog-error" id="deleteError" role="alert" hidden>The chat was not deleted. Try again later.</p>
             <div class="dialog-actions">
                 <button type="button" class="dialog-button" id="cancelDeleteButton">Cancel</button>
-                <button type="submit" class="dialog-button delete-button">Delete</button>
+                <button type="submit" class="dialog-button delete-button" id="confirmDeleteButton">Delete</button>
             </div>
         </form>
     </dialog>
@@ -98,7 +99,7 @@
         <li class="chat-item">
             <button type="button" class="chat-button"></button>
             <button type="button" class="icon-button chat-action" aria-label="Rename chat" hidden>✎</button>
-            <button type="button" class="icon-button chat-action" aria-label="Delete chat" hidden>×</button>
+            <button type="button" class="icon-button chat-action delete-chat-button" aria-label="Delete chat">×</button>
         </li>
     </template>
 
@@ -118,6 +119,7 @@
     <script src="js/api.js"></script>
     <script src="js/authorizedRequest.js"></script>
     <script src="js/messageList.js"></script>
+    <script src="js/chatDeletion.js"></script>
     <script src="js/chatList.js"></script>
     <script src="js/questionForm.js"></script>
 </body>

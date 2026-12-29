@@ -85,7 +85,8 @@ body {
 
 .form-error,
 .account-error,
-.send-error {
+.send-error,
+.dialog-error {
   color: #9c1238;
 }
 

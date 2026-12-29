@@ -29,10 +29,21 @@ function openChat(chat, chatItem) {
 function createChatItem(chat) {
     const chatItem = chatTemplate.content.firstElementChild.cloneNode(true);
     const chatButton = chatItem.querySelector(".chat-button");
+    const deleteChatButton = chatItem.querySelector(".delete-chat-button");
 
     chatButton.textContent = chat.title;
     chatButton.addEventListener("click", () => openChat(chat, chatItem));
+    deleteChatButton.addEventListener("click", () => askToDeleteChat(chat, chatItem));
     return chatItem;
+}
+
+function removeChatItem(chat, chatItem) {
+    if (chat.chat_id === openChatId) {
+        closeChat();
+    }
+
+    chatItem.remove();
+    chatListEmpty.hidden = chatList.children.length > 0;
 }
 
 async function loadChats() {
