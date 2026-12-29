@@ -1,6 +1,6 @@
 .account-page {
   height: auto;
-  min-height: 100dvh;
+  min-height: 100vh;
 }
 
 .account-panel {
@@ -23,7 +23,6 @@
   margin: 8px 0 28px;
   font-size: 34px;
   line-height: 1.1;
-  text-wrap: balance;
 }
 
 .label-row {
@@ -37,7 +36,7 @@
   font-size: 14px;
 }
 
-.form-input[aria-invalid="true"] {
+.wrong-input {
   border-color: #ff6b88;
 }
 

@@ -9,7 +9,9 @@ function getEmailError() {
         return "Enter your email.";
     }
 
-    if (!emailInput.validity.valid) {
+    const emailDomain = emailInput.value.split("@")[1];
+
+    if (!emailInput.validity.valid || !emailDomain.includes(".")) {
         return "Enter an email like name@example.com.";
     }
 
@@ -30,17 +32,23 @@ function getPasswordError() {
 
 function showInputError(input, errorText, message) {
     errorText.textContent = message;
-    input.setAttribute("aria-invalid", message !== "");
+    input.classList.toggle("wrong-input", message !== "");
 }
 
 function isAccountFormValid() {
-    showInputError(emailInput, emailError, getEmailError());
-    showInputError(passwordInput, passwordError, getPasswordError());
+    const emailMessage = getEmailError();
+    const passwordMessage = getPasswordError();
 
-    const firstWrongInput = accountForm.querySelector("[aria-invalid='true']");
+    showInputError(emailInput, emailError, emailMessage);
+    showInputError(passwordInput, passwordError, passwordMessage);
 
-    if (firstWrongInput) {
-        firstWrongInput.focus();
+    if (emailMessage !== "") {
+        emailInput.focus();
+        return false;
+    }
+
+    if (passwordMessage !== "") {
+        passwordInput.focus();
         return false;
     }
 
