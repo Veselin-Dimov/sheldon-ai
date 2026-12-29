@@ -23,9 +23,9 @@
 
             <div class="label-row">
                 <label for="passwordInput">Password</label>
-                <span class="form-hint" id="passwordHint">At least 6 characters</span>
+                <span class="form-hint" id="passwordHint">8+ characters: A-Z, a-z, 0-9, !?#</span>
             </div>
-            <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="new-password" minlength="6" aria-describedby="passwordHint passwordError" required>
+            <input type="password" class="form-input" id="passwordInput" name="password" autocomplete="new-password" minlength="8" aria-describedby="passwordHint passwordError" required>
             <p class="form-error" id="passwordError"></p>
 
             <button type="submit" class="account-submit-button main-button" id="accountSubmitButton">Sign up</button>
@@ -33,6 +33,7 @@
         </form>
     </main>
 
+    <script src="js/accountValidation.js"></script>
     <script src="js/accountForm.js"></script>
 </body>
 
