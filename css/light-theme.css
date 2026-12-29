@@ -84,8 +84,14 @@ body {
 }
 
 .form-error,
-.account-error {
+.account-error,
+.send-error {
   color: #9c1238;
+}
+
+.send-button:disabled {
+  background: #c3bfe6;
+  color: #5f5996;
 }
 
 .delete-button {

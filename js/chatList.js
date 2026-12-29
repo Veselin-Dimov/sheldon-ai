@@ -10,6 +10,7 @@ function closeChat() {
     openChatId = null;
     chatTitle.textContent = "";
     chatList.querySelector(".open-chat")?.classList.remove("open-chat");
+    clearMessages();
     document.body.classList.add("new-chat");
 }
 
@@ -55,5 +56,22 @@ async function loadChats() {
     }
 }
 
-loadChats();
+async function createChat(title) {
+    await chatsLoading;
+    const response = await sendAuthorizedRequest("POST", "/chats/create", { title: title });
+
+    if (!response.ok) {
+        throw new Error("Creating chat failed with status " + response.status);
+    }
+
+    const answer = await response.json();
+    const chatItem = createChatItem(answer.data);
+
+    chatList.prepend(chatItem);
+    chatListEmpty.hidden = true;
+    openChat(answer.data, chatItem);
+}
+
+const chatsLoading = loadChats();
+
 newChatButton.addEventListener("click", closeChat);

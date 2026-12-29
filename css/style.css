@@ -337,6 +337,29 @@ a {
   color: #cbc8ea;
 }
 
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.send-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  padding-bottom: 4px;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.send-error {
+  margin-bottom: 8px;
+  padding: 0 8px;
+  color: #ffb3c1;
+}
+
 .dialog {
   width: 90%;
   max-width: 400px;
@@ -380,18 +403,27 @@ a {
 .dialog-actions {
   display: flex;
   justify-content: flex-end;
+  align-items: center;
   gap: 8px;
   margin-top: 24px;
 }
 
 .main-button,
+.send-button,
 .new-chat-icon {
   background: linear-gradient(135deg, #b79cff, #6fb1ff);
   color: #17103a;
 }
 
-.main-button:hover {
+.main-button:hover,
+.send-button:hover {
   background: linear-gradient(135deg, #cbb7ff, #95c6ff);
+}
+
+.send-button:disabled {
+  background: #38336f;
+  color: #a5a1d6;
+  cursor: default;
 }
 
 .delete-button {

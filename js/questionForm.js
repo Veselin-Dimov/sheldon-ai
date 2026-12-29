@@ -1,0 +1,79 @@
+const questionForm = document.getElementById("questionForm");
+const questionInput = document.getElementById("questionInput");
+const sendButton = document.getElementById("sendButton");
+const sendError = document.getElementById("sendError");
+const loginDialog = document.getElementById("loginDialog");
+
+let isWaiting = false;
+
+function updateSendButton() {
+    sendButton.disabled = isWaiting || questionInput.value.trim() === "";
+}
+
+function setWaiting(isStarted) {
+    isWaiting = isStarted;
+    questionInput.readOnly = isStarted;
+    updateSendButton();
+}
+
+function getChatTitle(question) {
+    const characters = Array.from(question);
+
+    if (characters.length < 3) {
+        return "New chat";
+    }
+
+    if (characters.length > 60) {
+        return characters.slice(0, 60).join("") + "…";
+    }
+
+    return question;
+}
+
+async function sendQuestion(question) {
+    if (openChatId === null) {
+        await createChat(getChatTitle(question));
+    }
+
+    showMessage({ content: question, message_type: "request", created_at: new Date().toISOString() });
+}
+
+async function submitQuestionForm(event) {
+    event.preventDefault();
+
+    if (sendButton.disabled) {
+        return;
+    }
+
+    if (!isLoggedIn()) {
+        loginDialog.showModal();
+        return;
+    }
+
+    sendError.hidden = true;
+    setWaiting(true);
+
+    try {
+        await sendQuestion(questionInput.value.trim());
+        questionInput.value = "";
+    } catch (error) {
+        console.error(error);
+        sendError.hidden = false;
+    }
+
+    setWaiting(false);
+    questionInput.focus();
+}
+
+function submitOnEnter(event) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        questionForm.requestSubmit();
+    }
+}
+
+questionForm.addEventListener("submit", submitQuestionForm);
+questionInput.addEventListener("input", updateSendButton);
+questionInput.addEventListener("keydown", submitOnEnter);
+newChatButton.addEventListener("click", () => questionInput.focus());
+window.addEventListener("pageshow", updateSendButton);
