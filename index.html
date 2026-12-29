@@ -7,6 +7,7 @@
     <title>Truvera AI</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/light-theme.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 
 <body class="new-chat">
@@ -47,6 +48,9 @@
                 <div>
                     <h2 class="start-title">What would you like to know?</h2>
                     <p class="start-text">Ask a question or add a file.</p>
+                </div>
+                <div class="start-picture" aria-hidden="true">
+                    <div class="person-animation" id="personAnimationContainer"></div>
                 </div>
             </div>
 
@@ -129,6 +133,9 @@
     <script src="js/chatList.js"></script>
     <script src="js/profileMenu.js"></script>
     <script src="js/questionForm.js"></script>
+    <script src="libraries/lottie_light.min.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/personAnimation.js"></script>
 </body>
 
 </html>

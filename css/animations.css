@@ -1,0 +1,41 @@
+.start-picture {
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 126px;
+  height: 150px;
+}
+
+.person-animation {
+  height: 100%;
+  transform: scale(1.33);
+}
+
+.robot-animation {
+  height: 350px;
+}
+
+.email-animation {
+  height: 160px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 800px) {
+  .account-picture {
+    display: none;
+  }
+
+  .account-panel {
+    max-width: 440px;
+  }
+}
+
+@media (max-height: 560px) {
+  .start-picture {
+    display: none;
+  }
+
+  .email-animation {
+    height: 110px;
+    margin-bottom: 8px;
+  }
+}

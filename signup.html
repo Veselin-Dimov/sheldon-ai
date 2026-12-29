@@ -8,12 +8,17 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/account-page.css">
     <link rel="stylesheet" href="css/light-theme.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="css/animations.css">
 </head>
 
 <body class="account-page">
 
     <main class="account-panel">
-        <form id="accountForm" method="post" novalidate>
+        <div class="account-picture" aria-hidden="true">
+            <div class="robot-animation" id="robotAnimationContainer"></div>
+        </div>
+
+        <form class="account-form" id="accountForm" method="post" novalidate>
             <p class="brand">Truvera AI</p>
             <h1 class="account-title">Create account</h1>
 
@@ -41,6 +46,7 @@
 
     <dialog class="dialog confirm-dialog" id="confirmEmailDialog" aria-label="Check your email">
         <form method="dialog">
+            <div class="email-animation" id="emailAnimationContainer" aria-hidden="true"></div>
             <h2 class="dialog-title">Check your email</h2>
             <p class="dialog-text">We sent you a link to confirm your account. Open it and then log in.</p>
             <button type="submit" class="account-submit-button main-button">OK</button>
@@ -51,6 +57,10 @@
     <script src="js/accountForm.js"></script>
     <script src="js/api.js"></script>
     <script src="js/signup.js"></script>
+    <script src="libraries/lottie_light.min.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/robotAnimation.js"></script>
+    <script src="js/emailAnimation.js"></script>
 </body>
 
 </html>
