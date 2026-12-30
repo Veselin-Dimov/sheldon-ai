@@ -90,8 +90,53 @@
 }
 
 @media (height < 480px) {
+  .chat-header {
+    height: 48px;
+  }
+
   .start-picture,
   .email-animation {
     display: none;
+  }
+
+  .start-title {
+    font-size: 26px;
+  }
+
+  .start-text {
+    margin-top: 4px;
+  }
+
+  .question-form {
+    padding: 12px 20px;
+  }
+
+  .question-input {
+    max-height: 60px;
+  }
+}
+
+@media (pointer: coarse) {
+  .icon-button,
+  .profile-button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .chat-button,
+  .account-button,
+  .dialog-button,
+  .profile-menu-button {
+    min-height: 44px;
+  }
+
+  .chat-action {
+    display: flex;
+  }
+
+  .icon-button:hover,
+  .account-button:hover,
+  .new-chat-button:hover {
+    background-color: transparent;
   }
 }

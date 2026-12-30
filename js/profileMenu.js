@@ -57,5 +57,5 @@ async function loadProfile() {
 const profileLoading = loadProfile();
 
 profileButton.addEventListener("click", switchProfileMenu);
-document.addEventListener("click", closeProfileMenuWithOutsideClick);
+document.addEventListener("pointerdown", closeProfileMenuWithOutsideClick);
 document.addEventListener("keydown", closeProfileMenuWithEscape);
