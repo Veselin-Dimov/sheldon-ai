@@ -10,6 +10,10 @@ function updateSendButton() {
     sendButton.disabled = isWaiting || questionInput.value.trim() === "";
 }
 
+function hideSendError() {
+    sendError.hidden = true;
+}
+
 function setWaiting(isStarted) {
     isWaiting = isStarted;
     questionInput.readOnly = isStarted;
@@ -50,7 +54,7 @@ async function submitQuestionForm(event) {
         return;
     }
 
-    sendError.hidden = true;
+    hideSendError();
     setWaiting(true);
 
     try {
@@ -74,6 +78,9 @@ function submitOnEnter(event) {
 
 questionForm.addEventListener("submit", submitQuestionForm);
 questionInput.addEventListener("input", updateSendButton);
+questionInput.addEventListener("input", hideSendError);
 questionInput.addEventListener("keydown", submitOnEnter);
+newChatButton.addEventListener("click", hideSendError);
 newChatButton.addEventListener("click", () => questionInput.focus());
+chatList.addEventListener("click", hideSendError);
 window.addEventListener("pageshow", updateSendButton);

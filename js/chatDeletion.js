@@ -26,17 +26,28 @@ async function deleteChat(chat, chatItem) {
     removeChatItem(chat, chatItem);
 }
 
+function isDeleteDialogOpenFor(chat) {
+    return deleteDialog.open && chat === chatToDelete;
+}
+
 async function submitDeleteForm(event) {
     event.preventDefault();
+    const chat = chatToDelete;
+    const chatItem = chatItemToDelete;
+
     deleteError.hidden = true;
     confirmDeleteButton.disabled = true;
 
     try {
-        await deleteChat(chatToDelete, chatItemToDelete);
-        deleteDialog.close();
+        await deleteChat(chat, chatItem);
+
+        if (isDeleteDialogOpenFor(chat)) {
+            deleteDialog.close();
+            newChatButton.focus();
+        }
     } catch (error) {
         console.error(error);
-        deleteError.hidden = false;
+        deleteError.hidden = !isDeleteDialogOpenFor(chat);
     }
 
     confirmDeleteButton.disabled = false;

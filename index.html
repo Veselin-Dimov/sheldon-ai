@@ -25,6 +25,7 @@
         <nav class="chat-navigation" aria-label="Chats">
             <h2 class="chat-list-title">Chats</h2>
             <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
+            <p class="chat-list-empty" id="chatListError" role="alert" hidden>The chats can't be loaded. Try again later.</p>
             <ul class="chat-list" id="chatList"></ul>
         </nav>
     </aside>
@@ -62,7 +63,7 @@
         <form class="question-form" id="questionForm">
             <p class="send-error" id="sendError" role="alert" hidden>The message was not sent. Try again later.</p>
 
-            <textarea class="question-input" id="questionInput" rows="1" placeholder="Write a message" maxlength="16000" aria-label="Your message"></textarea>
+            <textarea class="question-input" id="questionInput" rows="1" placeholder="Write a message" aria-label="Your message"></textarea>
 
             <div class="form-actions">
                 <button type="submit" class="send-button" id="sendButton" aria-label="Send" disabled>↑</button>

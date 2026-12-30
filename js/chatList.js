@@ -1,6 +1,7 @@
 const newChatButton = document.getElementById("newChatButton");
 const chatList = document.getElementById("chatList");
 const chatListEmpty = document.getElementById("chatListEmpty");
+const chatListError = document.getElementById("chatListError");
 const chatTemplate = document.getElementById("chatTemplate");
 const chatTitle = document.getElementById("chatTitle");
 
@@ -51,6 +52,8 @@ async function loadChats() {
         return;
     }
 
+    chatListEmpty.hidden = true;
+
     try {
         const response = await sendAuthorizedRequest("GET", "/chats/all");
 
@@ -63,7 +66,7 @@ async function loadChats() {
         chatListEmpty.hidden = answer.data.length > 0;
     } catch (error) {
         console.error(error);
-        chatListEmpty.textContent = "The chats can't be loaded. Try again later.";
+        chatListError.hidden = false;
     }
 }
 

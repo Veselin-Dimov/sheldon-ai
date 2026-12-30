@@ -61,6 +61,7 @@ if (isLoggedIn()) {
 }
 
 accountForm.addEventListener("submit", submitAccountForm);
+accountForm.addEventListener("input", () => showAccountError(""));
 emailInput.addEventListener("input", () => showInputError(emailInput, emailError, ""));
 passwordInput.addEventListener("input", () => showInputError(passwordInput, passwordError, ""));
 emailInput.addEventListener("change", () => showInputError(emailInput, emailError, getEmailError(emailInput)));

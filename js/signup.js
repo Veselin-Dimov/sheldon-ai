@@ -40,6 +40,7 @@ async function sendAccount(account) {
 
     if (response.status === 409) {
         showInputError(emailInput, emailError, "This email already has an account.");
+        emailInput.focus();
         return;
     }
 

@@ -3,6 +3,7 @@ async function sendAccount(account) {
 
     if (response.status === 401 || response.status === 422) {
         showAccountError("Wrong email or password, or the email is not confirmed yet.");
+        passwordInput.focus();
         return;
     }
 
