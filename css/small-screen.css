@@ -2,7 +2,11 @@
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (width < 1024px) {
+  body {
+    height: 100dvh;
+  }
+
   .small-screen-button {
     display: flex;
   }
@@ -30,5 +34,64 @@
 
   .sidebar-open .chat-area * {
     pointer-events: none;
+  }
+
+  .chat-header {
+    padding: 0;
+  }
+
+  .account-page {
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .account-picture {
+    display: none;
+  }
+
+  .account-panel {
+    max-width: 440px;
+    padding: 32px 24px;
+  }
+}
+
+@media (width < 600px) {
+  .start-panel,
+  .message-list,
+  .question-form {
+    width: 100%;
+  }
+
+  .start-panel {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .start-title {
+    font-size: 34px;
+  }
+
+  .new-chat .chat-content {
+    margin-bottom: auto;
+  }
+
+  .new-chat .question-form {
+    margin-bottom: 0;
+  }
+
+  .dialog-actions {
+    flex-wrap: wrap;
+  }
+
+  .label-row {
+    flex-wrap: wrap;
+    column-gap: 8px;
+  }
+}
+
+@media (height < 480px) {
+  .start-picture,
+  .email-animation {
+    display: none;
   }
 }

@@ -18,24 +18,3 @@
   height: 160px;
   margin-bottom: 16px;
 }
-
-@media (max-width: 800px) {
-  .account-picture {
-    display: none;
-  }
-
-  .account-panel {
-    max-width: 440px;
-  }
-}
-
-@media (max-height: 560px) {
-  .start-picture {
-    display: none;
-  }
-
-  .email-animation {
-    height: 110px;
-    margin-bottom: 8px;
-  }
-}
