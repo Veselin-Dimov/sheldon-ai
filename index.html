@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/light-theme.css" media="(prefers-color-scheme: light)">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/small-screen.css">
 </head>
 
 <body class="new-chat">
@@ -15,6 +16,7 @@
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <h1 class="brand">Truvera AI</h1>
+            <button type="button" class="icon-button small-screen-button" id="closeSidebarButton" aria-label="Close chat list">×</button>
         </div>
 
         <button type="button" class="new-chat-button" id="newChatButton">
@@ -30,8 +32,9 @@
         </nav>
     </aside>
 
-    <main class="chat-area">
+    <main class="chat-area" id="chatArea">
         <header class="chat-header">
+            <button type="button" class="icon-button small-screen-button" id="openSidebarButton" aria-label="Open chat list">☰</button>
             <p class="chat-title" id="chatTitle"></p>
             <a class="account-button" id="loginButton" href="login.html">Log in</a>
             <a class="account-button main-button" id="signupButton" href="signup.html">Sign up</a>
@@ -133,6 +136,7 @@
     <script src="js/messageList.js"></script>
     <script src="js/chatDeletion.js"></script>
     <script src="js/chatList.js"></script>
+    <script src="js/sidebar.js"></script>
     <script src="js/questionForm.js"></script>
     <script src="libraries/lottie_light.min.js"></script>
     <script src="js/animations.js"></script>
