@@ -15,7 +15,8 @@ body {
   background-color: #ae9cd6;
 }
 
-.question-form {
+.question-form,
+.chat-search {
   background-color: #dcdcf3;
 }
 
@@ -27,7 +28,8 @@ body {
 .chat-list-empty,
 .message-list-empty,
 .start-text,
-.question-input::placeholder {
+.question-input::placeholder,
+.chat-search::placeholder {
   color: #3d3766;
 }
 

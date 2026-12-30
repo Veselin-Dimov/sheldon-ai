@@ -23,17 +23,25 @@ function setWaiting(isStarted) {
 }
 
 function getChatTitle(question) {
-    const characters = Array.from(question);
+    const title = question.split(/\s+/).join(" ");
+    const characters = Array.from(title);
 
     if (characters.length < 3) {
         return "New chat";
     }
 
     if (characters.length > 60) {
-        return characters.slice(0, 60).join("") + "…";
+        const titleStart = characters.slice(0, 60).join("");
+        const lastSpaceIndex = titleStart.lastIndexOf(" ");
+
+        if (lastSpaceIndex === -1) {
+            return titleStart + "…";
+        }
+
+        return titleStart.slice(0, lastSpaceIndex) + "…";
     }
 
-    return question;
+    return title;
 }
 
 async function sendQuestion(question) {

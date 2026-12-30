@@ -7,9 +7,22 @@ const chatTitle = document.getElementById("chatTitle");
 
 let openChatId = null;
 
+function showTitle(element, title) {
+    const words = title.split(" ");
+    element.title = title;
+    element.textContent = title;
+
+    while (element.scrollWidth > element.clientWidth && words.length > 1) {
+        words.pop();
+        element.textContent = words.join(" ") + "…";
+    }
+
+    element.classList.toggle("long-word", words.length === 1);
+}
+
 function closeChat() {
     openChatId = null;
-    chatTitle.textContent = "";
+    showTitle(chatTitle, "");
     chatList.querySelector(".open-chat")?.classList.remove("open-chat");
     clearMessages();
     document.body.classList.add("new-chat");
@@ -22,7 +35,7 @@ function openChat(chat, chatItem) {
 
     closeChat();
     openChatId = chat.chat_id;
-    chatTitle.textContent = chat.title;
+    showTitle(chatTitle, chat.title);
     chatItem.classList.add("open-chat");
     document.body.classList.remove("new-chat");
 }
@@ -36,10 +49,22 @@ function createChatItem(chat) {
     const chatButton = chatItem.querySelector(".chat-button");
     const deleteChatButton = chatItem.querySelector(".delete-chat-button");
 
-    chatButton.textContent = chat.title;
     chatButton.addEventListener("click", () => openChat(chat, chatItem));
     deleteChatButton.addEventListener("click", () => askToDeleteChat(chat, chatItem));
     return chatItem;
+}
+
+function updateChatList() {
+    const hasChats = chatList.children.length > 0;
+
+    chatListEmpty.hidden = hasChats;
+    chatSearchInput.hidden = !hasChats;
+
+    if (!hasChats) {
+        chatSearchInput.value = "";
+    }
+
+    searchChats();
 }
 
 function removeChatItem(chat, chatItem) {
@@ -48,7 +73,7 @@ function removeChatItem(chat, chatItem) {
     }
 
     chatItem.remove();
-    chatListEmpty.hidden = chatList.children.length > 0;
+    updateChatList();
 }
 
 async function loadChats() {
@@ -69,8 +94,14 @@ async function loadChats() {
         }
 
         const answer = await response.json();
-        answer.data.forEach((chat) => chatList.append(createChatItem(chat)));
-        chatListEmpty.hidden = answer.data.length > 0;
+
+        for (const chat of answer.data) {
+            const chatItem = createChatItem(chat);
+            chatList.append(chatItem);
+            showTitle(chatItem.querySelector(".chat-button"), chat.title);
+        }
+
+        updateChatList();
     } catch (error) {
         console.error(error);
         chatListError.hidden = false;
@@ -89,10 +120,13 @@ async function createChat(title) {
     const chatItem = createChatItem(answer.data);
 
     chatList.prepend(chatItem);
-    chatListEmpty.hidden = true;
+    showTitle(chatItem.querySelector(".chat-button"), answer.data.title);
+    chatSearchInput.value = "";
+    updateChatList();
     openChat(answer.data, chatItem);
 }
 
 const chatsLoading = loadChats();
 
 newChatButton.addEventListener("click", closeChat);
+window.addEventListener("resize", () => showTitle(chatTitle, chatTitle.title));

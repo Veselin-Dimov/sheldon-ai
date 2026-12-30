@@ -110,6 +110,7 @@ a {
   margin-top: 20px;
   overflow-y: auto;
   scrollbar-width: thin;
+  scrollbar-gutter: stable;
 }
 
 .chat-list-title,
@@ -122,13 +123,34 @@ a {
   color: #cbc8ea;
 }
 
+.chat-search {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: #2c2a5c;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.chat-search:focus-visible {
+  outline-offset: -2px;
+}
+
+.chat-search::placeholder {
+  color: #cbc8ea;
+}
+
 .chat-list {
   margin-top: 4px;
   list-style: none;
 }
 
 .chat-item {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 44px;
   align-items: center;
   min-height: 42px;
   border-radius: 12px;
@@ -140,11 +162,13 @@ a {
 }
 
 .chat-button {
-  flex: 1;
   overflow: hidden;
-  padding: 8px 12px;
+  padding: 8px 0 8px 12px;
   text-align: left;
   white-space: nowrap;
+}
+
+.long-word {
   text-overflow: ellipsis;
 }
 
@@ -178,7 +202,6 @@ a {
   overflow: hidden;
   font-weight: bold;
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .account-button,

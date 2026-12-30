@@ -26,6 +26,8 @@
 
         <nav class="chat-navigation" aria-label="Chats">
             <h2 class="chat-list-title">Chats</h2>
+            <input type="text" class="chat-search" id="chatSearchInput" placeholder="Search" aria-label="Search chats" autocomplete="off" hidden>
+            <p class="chat-list-empty" id="chatSearchEmpty" role="status" hidden>No chats with this name.</p>
             <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
             <p class="chat-list-empty" id="chatListError" role="alert" hidden>The chats can't be loaded. Try again later.</p>
             <ul class="chat-list" id="chatList"></ul>
@@ -135,6 +137,7 @@
     <script src="js/profileMenu.js"></script>
     <script src="js/messageList.js"></script>
     <script src="js/chatDeletion.js"></script>
+    <script src="js/chatSearch.js"></script>
     <script src="js/chatList.js"></script>
     <script src="js/sidebar.js"></script>
     <script src="js/questionForm.js"></script>
