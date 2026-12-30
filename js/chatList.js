@@ -27,6 +27,10 @@ function openChat(chat, chatItem) {
     document.body.classList.remove("new-chat");
 }
 
+function openGuestChat() {
+    document.body.classList.remove("new-chat");
+}
+
 function createChatItem(chat) {
     const chatItem = chatTemplate.content.firstElementChild.cloneNode(true);
     const chatButton = chatItem.querySelector(".chat-button");
@@ -51,6 +55,7 @@ async function loadChats() {
     await profileLoading;
 
     if (!isLoggedIn()) {
+        chatListEmpty.textContent = "Guest chats are not saved.";
         return;
     }
 

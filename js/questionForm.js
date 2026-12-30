@@ -3,8 +3,10 @@ const questionInput = document.getElementById("questionInput");
 const sendButton = document.getElementById("sendButton");
 const sendError = document.getElementById("sendError");
 const loginDialog = document.getElementById("loginDialog");
+const GUEST_MESSAGE_LIMIT = 3;
 
 let isWaiting = false;
+let guestMessageCount = 0;
 
 function updateSendButton() {
     sendButton.disabled = isWaiting || questionInput.value.trim() === "";
@@ -35,7 +37,10 @@ function getChatTitle(question) {
 }
 
 async function sendQuestion(question) {
-    if (openChatId === null) {
+    if (!isLoggedIn()) {
+        guestMessageCount++;
+        openGuestChat();
+    } else if (openChatId === null) {
         await createChat(getChatTitle(question));
     }
 
@@ -49,7 +54,7 @@ async function submitQuestionForm(event) {
         return;
     }
 
-    if (!isLoggedIn()) {
+    if (!isLoggedIn() && guestMessageCount >= GUEST_MESSAGE_LIMIT) {
         loginDialog.showModal();
         return;
     }
