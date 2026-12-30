@@ -48,6 +48,8 @@ function removeChatItem(chat, chatItem) {
 }
 
 async function loadChats() {
+    await profileLoading;
+
     if (!isLoggedIn()) {
         return;
     }

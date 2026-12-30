@@ -34,8 +34,6 @@ function closeProfileMenuWithEscape(event) {
 }
 
 async function loadProfile() {
-    await chatsLoading;
-
     if (!isLoggedIn()) {
         return;
     }
@@ -56,7 +54,8 @@ async function loadProfile() {
     }
 }
 
-loadProfile();
+const profileLoading = loadProfile();
+
 profileButton.addEventListener("click", switchProfileMenu);
 document.addEventListener("click", closeProfileMenuWithOutsideClick);
 document.addEventListener("keydown", closeProfileMenuWithEscape);

@@ -11,7 +11,7 @@ function showAccountButtons() {
 
 function logOut() {
     deleteTokens();
-    window.location.href = "login.html";
+    window.location.href = "index.html";
 }
 
 function reloadAfterReturn(event) {
