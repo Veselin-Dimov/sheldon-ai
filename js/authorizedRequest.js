@@ -2,13 +2,22 @@ async function refreshTokens() {
     const refreshToken = localStorage.getItem("refreshToken");
     const response = await sendRequest("POST", "/auth/refresh", { refresh_token: refreshToken });
 
-    if (response.ok) {
-        saveTokens(await response.json());
-    } else if (response.status === 401 || response.status === 422) {
+    if (response.status === 401 || response.status === 422) {
         logOut();
     }
 
-    return response.ok;
+    if (!response.ok) {
+        return false;
+    }
+
+    const tokens = await response.json();
+
+    if (!isLoggedIn()) {
+        return false;
+    }
+
+    saveTokens(tokens);
+    return true;
 }
 
 async function sendAuthorizedRequest(method, path, data) {

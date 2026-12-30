@@ -20,6 +20,13 @@ function reloadAfterReturn(event) {
     }
 }
 
+function reloadAfterLogOut(event) {
+    if (event.key === "accessToken" && event.newValue === null) {
+        window.location.reload();
+    }
+}
+
 showAccountButtons();
 logoutButton.addEventListener("click", logOut);
 window.addEventListener("pageshow", reloadAfterReturn);
+window.addEventListener("storage", reloadAfterLogOut);

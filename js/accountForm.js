@@ -56,6 +56,10 @@ async function submitAccountForm(event) {
     accountSubmitButton.disabled = false;
 }
 
+if (isLoggedIn()) {
+    window.location.replace("index.html");
+}
+
 accountForm.addEventListener("submit", submitAccountForm);
 emailInput.addEventListener("input", () => showInputError(emailInput, emailError, ""));
 passwordInput.addEventListener("input", () => showInputError(passwordInput, passwordError, ""));
