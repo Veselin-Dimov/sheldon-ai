@@ -20,8 +20,10 @@ function reloadAfterReturn(event) {
     }
 }
 
-function reloadAfterLogOut(event) {
-    if (event.key === "accessToken" && event.newValue === null) {
+function reloadAfterAccountChange() {
+    const isProfileShown = !profile.hidden;
+
+    if (isProfileShown !== isLoggedIn()) {
         window.location.reload();
     }
 }
@@ -29,4 +31,4 @@ function reloadAfterLogOut(event) {
 showAccountButtons();
 logoutButton.addEventListener("click", logOut);
 window.addEventListener("pageshow", reloadAfterReturn);
-window.addEventListener("storage", reloadAfterLogOut);
+window.addEventListener("storage", reloadAfterAccountChange);
