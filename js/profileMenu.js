@@ -20,7 +20,7 @@ function switchProfileMenu() {
     }
 }
 
-function closeProfileMenuWithOutsideClick(event) {
+function closeProfileMenuFromOutside(event) {
     if (!profile.contains(event.target)) {
         closeProfileMenu();
     }
@@ -57,5 +57,6 @@ async function loadProfile() {
 const profileLoading = loadProfile();
 
 profileButton.addEventListener("click", switchProfileMenu);
-document.addEventListener("pointerdown", closeProfileMenuWithOutsideClick);
+document.addEventListener("pointerdown", closeProfileMenuFromOutside);
+document.addEventListener("focusin", closeProfileMenuFromOutside);
 document.addEventListener("keydown", closeProfileMenuWithEscape);

@@ -29,7 +29,9 @@ function closeSidebarWithChatClick(event) {
 }
 
 function closeSidebarWithEscape(event) {
-    if (event.key === "Escape" && document.body.classList.contains("sidebar-open")) {
+    const isSidebarOpen = document.body.classList.contains("sidebar-open");
+
+    if (event.key === "Escape" && isSidebarOpen && !deleteDialog.open) {
         closeSidebarAndFocusButton();
     }
 }
