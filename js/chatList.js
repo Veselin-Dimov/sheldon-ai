@@ -29,15 +29,20 @@ function closeChat() {
 }
 
 function openChat(chat, chatItem) {
-    if (chat.chat_id === openChatId) {
-        return;
-    }
-
     closeChat();
     openChatId = chat.chat_id;
     showTitle(chatTitle, chat.title);
     chatItem.classList.add("open-chat");
     document.body.classList.remove("new-chat");
+}
+
+function openSavedChat(chat, chatItem) {
+    if (chat.chat_id === openChatId) {
+        return;
+    }
+
+    openChat(chat, chatItem);
+    messagesLoading = loadMessages(chat.chat_id);
 }
 
 function openGuestChat() {
@@ -49,7 +54,7 @@ function createChatItem(chat) {
     const chatButton = chatItem.querySelector(".chat-button");
     const deleteChatButton = chatItem.querySelector(".delete-chat-button");
 
-    chatButton.addEventListener("click", () => openChat(chat, chatItem));
+    chatButton.addEventListener("click", () => openSavedChat(chat, chatItem));
     deleteChatButton.addEventListener("click", () => askToDeleteChat(chat, chatItem));
     return chatItem;
 }

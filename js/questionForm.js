@@ -48,11 +48,26 @@ async function sendQuestion(question) {
     if (!isLoggedIn()) {
         guestMessageCount++;
         openGuestChat();
-    } else if (openChatId === null) {
+        showMessage({
+            message_id: "guest-message-" + guestMessageCount,
+            content: question,
+            message_type: "request",
+            created_at: new Date().toISOString()
+        });
+        return;
+    }
+
+    if (openChatId === null) {
         await createChat(getChatTitle(question));
     }
 
-    showMessage({ content: question, message_type: "request", created_at: new Date().toISOString() });
+    const chatId = openChatId;
+    const message = await addMessage(chatId, question);
+    await messagesLoading;
+
+    if (chatId === openChatId) {
+        showMessage(message);
+    }
 }
 
 async function submitQuestionForm(event) {
