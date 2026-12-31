@@ -29,7 +29,7 @@
             <input type="text" class="chat-search" id="chatSearchInput" placeholder="Search" aria-label="Search chats" autocomplete="off" hidden>
             <p class="chat-list-empty" id="chatSearchEmpty" role="status" hidden>No chats with this name.</p>
             <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
-            <p class="chat-list-empty" id="chatListError" role="alert" hidden>The chats can't be loaded. Try again later.</p>
+            <p class="chat-list-empty" id="chatListError" role="alert" hidden>The chats can't be loaded. Refresh the page or try again later.</p>
             <ul class="chat-list" id="chatList"></ul>
         </nav>
     </aside>
@@ -103,7 +103,7 @@
         <form method="dialog" id="deleteForm">
             <h2 class="dialog-title">Delete chat?</h2>
             <p class="dialog-text"><strong id="deletedChatTitle"></strong> will be deleted with all its messages.</p>
-            <p class="dialog-error" id="deleteError" role="alert" hidden>The chat was not deleted. Try again later.</p>
+            <p class="dialog-error" id="deleteError" role="alert" hidden>The chat was not deleted. Refresh the page and try again.</p>
             <div class="dialog-actions">
                 <button type="button" class="dialog-button" id="cancelDeleteButton">Cancel</button>
                 <button type="submit" class="dialog-button delete-button" id="confirmDeleteButton">Delete</button>
