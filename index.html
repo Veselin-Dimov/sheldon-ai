@@ -67,11 +67,27 @@
         </div>
 
         <form class="question-form" id="questionForm">
-            <p class="send-error" id="sendError" role="alert" hidden>The message was not sent. Try again later.</p>
+            <div class="attached-file" id="attachedFilePanel" hidden>
+                <span class="attached-file-name" id="attachedFileName"></span>
+                <span class="attached-file-status" id="attachedFileStatus" role="status" hidden>Sending...</span>
+                <button type="button" class="icon-button" id="removeFileButton" aria-label="Remove file">×</button>
+            </div>
+
+            <p class="send-error" id="sendError" role="alert" hidden></p>
 
             <textarea class="question-input" id="questionInput" rows="1" placeholder="Write a message" enterkeyhint="send" aria-label="Your message"></textarea>
 
             <div class="form-actions">
+                <div id="filePicker">
+                    <button type="button" class="add-file-button" id="addFileButton" aria-label="Add a file" aria-expanded="false">+</button>
+                    <div class="file-menu" id="fileMenu" hidden>
+                        <button type="button" class="file-menu-button" id="mediaButton">Photo or video</button>
+                        <button type="button" class="file-menu-button" id="documentButton">File</button>
+                    </div>
+                    <input type="file" id="mediaInput" aria-label="Photo or video" hidden>
+                    <input type="file" id="documentInput" aria-label="File" hidden>
+                </div>
+
                 <button type="submit" class="send-button" id="sendButton" aria-label="Send" disabled>↑</button>
             </div>
         </form>
@@ -128,7 +144,7 @@
     </template>
 
     <template id="documentTemplate">
-        <a class="message-document">Open PDF file</a>
+        <a class="message-document" target="_blank">Open PDF file</a>
     </template>
 
     <script src="js/tokens.js"></script>
@@ -136,11 +152,14 @@
     <script src="js/api.js"></script>
     <script src="js/authorizedRequest.js"></script>
     <script src="js/profileMenu.js"></script>
+    <script src="js/showFileInMessage.js"></script>
     <script src="js/messageList.js"></script>
     <script src="js/chatDeletion.js"></script>
     <script src="js/chatSearch.js"></script>
     <script src="js/chatList.js"></script>
     <script src="js/sidebar.js"></script>
+    <script src="js/fileMenu.js"></script>
+    <script src="js/attachedFile.js"></script>
     <script src="js/questionForm.js"></script>
     <script src="libraries/lottie_light.min.js"></script>
     <script src="js/animations.js"></script>

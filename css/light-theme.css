@@ -34,12 +34,14 @@ body {
 }
 
 .request-message,
-.profile-menu {
+.profile-menu,
+.file-menu {
   background-color: #dcdcf3;
 }
 
 .profile-email,
-.message-time {
+.message-time,
+.attached-file-status {
   color: #3d3766;
 }
 
@@ -57,11 +59,14 @@ body {
   color: #1f1a3d;
 }
 
-.message-document {
+.message-document,
+.add-file-button,
+.attached-file {
   background-color: #c3bfe6;
 }
 
-.message-document:hover {
+.message-document:hover,
+.add-file-button:hover {
   background-color: #aea8dc;
 }
 
@@ -80,7 +85,8 @@ body {
 
 .dialog-button:hover,
 .account-button:hover,
-.profile-menu-button:hover {
+.profile-menu-button:hover,
+.file-menu-button:hover {
   background-color: #c3bfe6;
 }
 

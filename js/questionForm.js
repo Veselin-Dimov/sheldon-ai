@@ -12,6 +12,11 @@ function updateSendButton() {
     sendButton.disabled = isWaiting || questionInput.value.trim() === "";
 }
 
+function showSendError(message) {
+    sendError.textContent = message;
+    sendError.hidden = false;
+}
+
 function hideSendError() {
     sendError.hidden = true;
 }
@@ -19,6 +24,9 @@ function hideSendError() {
 function setWaiting(isStarted) {
     isWaiting = isStarted;
     questionInput.readOnly = isStarted;
+    addFileButton.disabled = isStarted;
+    removeFileButton.disabled = isStarted;
+    attachedFileStatus.hidden = !isStarted;
     updateSendButton();
 }
 
@@ -44,16 +52,28 @@ function getChatTitle(question) {
     return title;
 }
 
+function showGuestMessage(question) {
+    const message = {
+        message_id: "guest-message-" + guestMessageCount,
+        content: question,
+        message_type: "request",
+        created_at: new Date().toISOString()
+    };
+
+    if (attachedFile !== null) {
+        message.content_type = getContentType(attachedFile);
+        message.file_name = attachedFile.name;
+        message.file_url = URL.createObjectURL(attachedFile);
+    }
+
+    showMessage(message);
+}
+
 async function sendQuestion(question) {
     if (!isLoggedIn()) {
         guestMessageCount++;
         openGuestChat();
-        showMessage({
-            message_id: "guest-message-" + guestMessageCount,
-            content: question,
-            message_type: "request",
-            created_at: new Date().toISOString()
-        });
+        showGuestMessage(question);
         return;
     }
 
@@ -62,7 +82,7 @@ async function sendQuestion(question) {
     }
 
     const chatId = openChatId;
-    const message = await addMessage(chatId, question);
+    const message = await addMessage(chatId, question, attachedFile);
     await messagesLoading;
 
     if (chatId === openChatId) {
@@ -88,9 +108,10 @@ async function submitQuestionForm(event) {
     try {
         await sendQuestion(questionInput.value.trim());
         questionInput.value = "";
+        removeAttachedFile();
     } catch (error) {
         console.error(error);
-        sendError.hidden = false;
+        showSendError("The message was not sent. Try again later.");
     }
 
     setWaiting(false);

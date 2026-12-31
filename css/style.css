@@ -232,17 +232,27 @@ a {
   font-weight: bold;
 }
 
-.profile-menu {
+.profile-menu,
+.file-menu {
   position: absolute;
-  top: 100%;
-  right: 0;
   z-index: 1;
   width: 260px;
-  margin-top: 8px;
   padding: 8px;
   border-radius: 20px;
   background-color: #38336f;
   box-shadow: 0 8px 24px rgba(10, 6, 24, 0.4);
+}
+
+.profile-menu {
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+}
+
+.file-menu {
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 8px;
 }
 
 .profile-email {
@@ -252,14 +262,16 @@ a {
   overflow-wrap: anywhere;
 }
 
-.profile-menu-button {
+.profile-menu-button,
+.file-menu-button {
   width: 100%;
   padding: 8px 12px;
   border-radius: 12px;
   text-align: left;
 }
 
-.profile-menu-button:hover {
+.profile-menu-button:hover,
+.file-menu-button:hover {
   background-color: #4d4891;
 }
 
@@ -407,10 +419,11 @@ a {
 
 .form-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   margin-top: 8px;
 }
 
+.add-file-button,
 .send-button {
   display: flex;
   justify-content: center;
@@ -420,6 +433,41 @@ a {
   padding-bottom: 4px;
   border-radius: 50%;
   font-size: 28px;
+}
+
+.add-file-button {
+  background-color: #38336f;
+}
+
+.add-file-button:hover {
+  background-color: #443f80;
+}
+
+.add-file-button:disabled,
+.attached-file .icon-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.attached-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 12px;
+  background-color: #38336f;
+}
+
+.attached-file-name {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.attached-file-status {
+  color: #cbc8ea;
+  font-size: 14px;
 }
 
 .send-error {

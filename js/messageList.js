@@ -9,6 +9,20 @@ function isMessageShown(message) {
     return document.getElementById(message.message_id) !== null;
 }
 
+function getMessageDate(message) {
+    const hasTimeZone = /(Z|[+-]\d{2}:\d{2})$/.test(message.created_at);
+
+    if (hasTimeZone) {
+        return new Date(message.created_at);
+    }
+
+    return new Date(message.created_at + "Z");
+}
+
+function scrollToLastMessage() {
+    messageList.lastElementChild.scrollIntoView();
+}
+
 function showMessage(message) {
     if (isMessageShown(message)) {
         return;
@@ -16,17 +30,24 @@ function showMessage(message) {
 
     const messageElement = messageTemplate.content.firstElementChild.cloneNode(true);
     const messageTime = messageElement.querySelector(".message-time");
-    const createdAt = new Date(message.created_at);
+    const messageDate = getMessageDate(message);
 
     messageElement.id = message.message_id;
     messageElement.classList.add(message.message_type + "-message");
     messageElement.querySelector(".message-text").textContent = message.content;
-    messageTime.dateTime = message.created_at;
-    messageTime.textContent = createdAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    messageTime.dateTime = messageDate.toISOString();
+    messageTime.textContent = messageDate.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+    if (message.file_url) {
+        const messageFile = createMessageFile(message);
+        messageFile.addEventListener("load", scrollToLastMessage);
+        messageFile.addEventListener("loadedmetadata", scrollToLastMessage);
+        messageElement.prepend(messageFile);
+    }
 
     messageListEmpty.remove();
     messageList.append(messageElement);
-    messageElement.scrollIntoView();
+    scrollToLastMessage();
 }
 
 function clearMessages() {
@@ -57,10 +78,15 @@ async function loadMessages(chatId) {
     }
 }
 
-async function addMessage(chatId, content) {
+async function addMessage(chatId, content, file) {
     const messageData = new FormData();
     messageData.append("chat_id", chatId);
     messageData.append("content", content);
+    messageData.append("message_type", "request");
+
+    if (file !== null) {
+        messageData.append("file", file);
+    }
 
     const response = await sendAuthorizedRequest("POST", "/messages/add", messageData);
 

@@ -126,7 +126,8 @@
   .chat-button,
   .account-button,
   .dialog-button,
-  .profile-menu-button {
+  .profile-menu-button,
+  .file-menu-button {
     min-height: 44px;
   }
 
