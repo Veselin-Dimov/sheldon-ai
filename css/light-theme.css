@@ -3,7 +3,7 @@ html {
 }
 
 body {
-  background: linear-gradient(135deg, #d3bdf0 20%, #a9cdf3 90%);
+  background: #bec5f1 linear-gradient(135deg, #d3bdf0 20%, #a9cdf3 90%);
   color: #1f1a3d;
 }
 

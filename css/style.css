@@ -16,7 +16,7 @@ body {
   display: flex;
   height: 100vh;
   padding: 12px;
-  background: linear-gradient(135deg, #4b1d7d 20%, #0c3d7e 90%);
+  background: #2b2d7d linear-gradient(135deg, #4b1d7d 20%, #0c3d7e 90%);
   color: #efedfa;
   font-family: "Segoe UI", system-ui, sans-serif;
   font-size: 17px;
