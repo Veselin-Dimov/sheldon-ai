@@ -17,8 +17,10 @@ function getContentType(file) {
     return contentTypes.find((contentType) => FILE_FORMATS[contentType].includes(file.type));
 }
 
-function getFileError(file) {
-    if (getContentType(file) === undefined) {
+async function getFileError(file) {
+    const contentType = getContentType(file);
+
+    if (contentType === undefined) {
         return "Choose a PNG, JPEG, WebP, MP4, MOV, WebM, MP3, M4A, WAV or PDF file.";
     }
 
@@ -30,25 +32,28 @@ function getFileError(file) {
         return "The file can be up to 50 MB.";
     }
 
-    return "";
+    return getLengthError(file, contentType);
 }
 
-function attachFile(event) {
+async function attachFile(event) {
     const file = event.target.files[0];
 
     if (file === undefined) {
         return;
     }
 
-    const fileError = getFileError(file);
     event.target.value = "";
+    hideSendError();
+    setWaiting(true);
+    const fileError = await getFileError(file);
+    setWaiting(false);
 
     if (fileError !== "") {
         showSendError(fileError);
+        addFileButton.focus();
         return;
     }
 
-    hideSendError();
     attachedFile = file;
     attachedFilePanel.hidden = false;
     showTitle(attachedFileName, file.name);

@@ -26,7 +26,6 @@ function setWaiting(isStarted) {
     questionInput.readOnly = isStarted;
     addFileButton.disabled = isStarted;
     removeFileButton.disabled = isStarted;
-    attachedFileStatus.hidden = !isStarted;
     updateSendButton();
 }
 
@@ -104,6 +103,7 @@ async function submitQuestionForm(event) {
 
     hideSendError();
     setWaiting(true);
+    attachedFileStatus.hidden = false;
 
     try {
         await sendQuestion(questionInput.value.trim());
@@ -115,6 +115,7 @@ async function submitQuestionForm(event) {
     }
 
     setWaiting(false);
+    attachedFileStatus.hidden = true;
     questionInput.focus();
 }
 
