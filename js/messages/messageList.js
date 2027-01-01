@@ -1,9 +1,11 @@
+const chatContent = document.getElementById("chatContent");
 const messageList = document.getElementById("messageList");
 const messageListEmpty = document.getElementById("messageListEmpty");
 const messageListError = document.getElementById("messageListError");
 const messageTemplate = document.getElementById("messageTemplate");
 
 let messagesLoading = Promise.resolve();
+let isUserScrolling = false;
 
 function isMessageShown(message) {
     return document.getElementById(message.message_id) !== null;
@@ -23,6 +25,16 @@ function scrollToLastMessage() {
     messageList.lastElementChild.scrollIntoView();
 }
 
+function scrollAfterFileLoading() {
+    if (!isUserScrolling) {
+        scrollToLastMessage();
+    }
+}
+
+function rememberUserScrolling() {
+    isUserScrolling = true;
+}
+
 function showMessage(message) {
     if (isMessageShown(message)) {
         return;
@@ -40,13 +52,14 @@ function showMessage(message) {
 
     if (message.file_url) {
         const messageFile = createMessageFile(message);
-        messageFile.addEventListener("load", scrollToLastMessage);
-        messageFile.addEventListener("loadedmetadata", scrollToLastMessage);
+        messageFile.addEventListener("load", scrollAfterFileLoading);
+        messageFile.addEventListener("loadedmetadata", scrollAfterFileLoading);
         messageElement.prepend(messageFile);
     }
 
     messageListEmpty.remove();
     messageList.append(messageElement);
+    isUserScrolling = false;
     scrollToLastMessage();
 }
 
@@ -74,7 +87,10 @@ async function loadMessages(chatId) {
         }
     } catch (error) {
         console.error(error);
-        messageListError.hidden = chatId !== openChatId;
+
+        if (chatId === openChatId) {
+            messageListError.hidden = false;
+        }
     }
 }
 
@@ -97,3 +113,7 @@ async function addMessage(chatId, content, file) {
     const answer = await response.json();
     return answer.data;
 }
+
+chatContent.addEventListener("wheel", rememberUserScrolling);
+chatContent.addEventListener("pointerdown", rememberUserScrolling);
+chatContent.addEventListener("keydown", rememberUserScrolling);
