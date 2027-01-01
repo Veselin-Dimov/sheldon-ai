@@ -27,6 +27,12 @@ function switchPasswords() {
     }
 }
 
+function clearPasswords() {
+    for (const input of passwordInputs) {
+        input.value = "";
+    }
+}
+
 function keepCursorInField(event) {
     event.preventDefault();
 }
@@ -35,3 +41,4 @@ showPasswordButton.addEventListener("click", switchPasswords);
 showPasswordButton.addEventListener("mousedown", keepCursorInField);
 accountForm.addEventListener("submit", hidePasswords);
 window.addEventListener("pagehide", hidePasswords);
+window.addEventListener("pagehide", clearPasswords);
