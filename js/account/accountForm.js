@@ -36,6 +36,12 @@ function isAccountFormValid() {
     return true;
 }
 
+function openChatPageWhenLoggedIn() {
+    if (isLoggedIn()) {
+        window.location.replace("index.html");
+    }
+}
+
 async function submitAccountForm(event) {
     event.preventDefault();
     showAccountError("");
@@ -56,13 +62,12 @@ async function submitAccountForm(event) {
     accountSubmitButton.disabled = false;
 }
 
-if (isLoggedIn()) {
-    window.location.replace("index.html");
-}
-
+openChatPageWhenLoggedIn();
 accountForm.addEventListener("submit", submitAccountForm);
 accountForm.addEventListener("input", () => showAccountError(""));
 emailInput.addEventListener("input", () => showInputError(emailInput, emailError, ""));
 passwordInput.addEventListener("input", () => showInputError(passwordInput, passwordError, ""));
 emailInput.addEventListener("change", () => showInputError(emailInput, emailError, getEmailError(emailInput)));
 passwordInput.addEventListener("change", () => showInputError(passwordInput, passwordError, getPasswordError(passwordInput)));
+window.addEventListener("pageshow", openChatPageWhenLoggedIn);
+window.addEventListener("storage", openChatPageWhenLoggedIn);

@@ -25,8 +25,10 @@ function clearRepeatPasswordError() {
 function showDataError(error) {
     if (error.loc.includes("email")) {
         showInputError(emailInput, emailError, "This email can't be used.");
+        emailInput.focus();
     } else {
         showInputError(passwordInput, passwordError, "Check the password rules above.");
+        passwordInput.focus();
     }
 }
 
@@ -46,7 +48,7 @@ async function sendAccount(account) {
 
     if (response.status === 422) {
         const answer = await response.json();
-        answer.detail.forEach(showDataError);
+        answer.detail.reverse().forEach(showDataError);
         return;
     }
 
