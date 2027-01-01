@@ -35,14 +35,7 @@ async function getFileError(file) {
     return getLengthError(file, contentType);
 }
 
-async function attachFile(event) {
-    const file = event.target.files[0];
-
-    if (file === undefined) {
-        return;
-    }
-
-    event.target.value = "";
+async function attachFile(file) {
     hideSendError();
     setWaiting(true);
     const fileError = await getFileError(file);
@@ -60,6 +53,17 @@ async function attachFile(event) {
     questionInput.focus();
 }
 
+function attachChosenFile(event) {
+    const file = event.target.files[0];
+
+    if (file === undefined) {
+        return;
+    }
+
+    event.target.value = "";
+    attachFile(file);
+}
+
 function removeAttachedFile() {
     attachedFile = null;
     attachedFilePanel.hidden = true;
@@ -73,7 +77,7 @@ function removeFileWithButton() {
 
 mediaInput.accept = FILE_FORMATS.image.concat(FILE_FORMATS.video).join(",");
 documentInput.accept = FILE_FORMATS.pdf.concat(FILE_FORMATS.audio).join(",");
-mediaInput.addEventListener("change", attachFile);
-documentInput.addEventListener("change", attachFile);
+mediaInput.addEventListener("change", attachChosenFile);
+documentInput.addEventListener("change", attachChosenFile);
 removeFileButton.addEventListener("click", removeFileWithButton);
 window.addEventListener("resize", () => showTitle(attachedFileName, attachedFileName.title));
