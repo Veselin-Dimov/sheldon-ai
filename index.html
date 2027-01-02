@@ -30,6 +30,7 @@
             <p class="chat-list-empty" id="chatSearchEmpty" role="status" hidden>No chats with this name.</p>
             <p class="chat-list-empty" id="chatListEmpty">Your chats will appear here.</p>
             <p class="chat-list-empty" id="chatListError" role="alert" hidden>The chats can't be loaded. Refresh the page or try again later.</p>
+            <p class="chat-list-empty" id="chatPinError" role="alert" hidden>The change was not saved. Try again later.</p>
             <ul class="chat-list" id="chatList"></ul>
         </nav>
     </aside>
@@ -132,6 +133,7 @@
         <li class="chat-item">
             <button type="button" class="chat-button"></button>
             <button type="button" class="icon-button chat-action" aria-label="Rename chat" hidden>✎</button>
+            <button type="button" class="icon-button chat-action pin-chat-button">📌</button>
             <button type="button" class="icon-button chat-action delete-chat-button" aria-label="Delete chat">×</button>
         </li>
     </template>
@@ -155,6 +157,7 @@
     <script src="js/files/showFileInMessage.js"></script>
     <script src="js/messages/messageList.js"></script>
     <script src="js/chats/chatDeletion.js"></script>
+    <script src="js/chats/chatPinning.js"></script>
     <script src="js/chats/chatSearch.js"></script>
     <script src="js/chats/chatList.js"></script>
     <script src="js/chats/sidebar.js"></script>

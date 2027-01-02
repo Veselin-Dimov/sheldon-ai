@@ -144,13 +144,15 @@ a {
 }
 
 .chat-list {
+  display: flex;
+  flex-direction: column;
   margin-top: 4px;
   list-style: none;
 }
 
 .chat-item {
   display: grid;
-  grid-template-columns: 1fr 44px;
+  grid-template-columns: 1fr 36px 44px;
   align-items: center;
   min-height: 42px;
   border-radius: 12px;
@@ -178,8 +180,23 @@ a {
 
 .chat-item:hover .chat-action,
 .chat-item:focus-within .chat-action,
-.open-chat .chat-action {
+.open-chat .chat-action,
+.pinned-chat .pin-chat-button {
   display: flex;
+}
+
+.pin-chat-button {
+  padding-bottom: 0;
+  font-size: 16px;
+  filter: grayscale(1);
+}
+
+.pinned-chat {
+  order: -1;
+}
+
+.pinned-chat .pin-chat-button {
+  filter: none;
 }
 
 .chat-area {

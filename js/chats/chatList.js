@@ -52,9 +52,12 @@ function openGuestChat() {
 function createChatItem(chat) {
     const chatItem = chatTemplate.content.firstElementChild.cloneNode(true);
     const chatButton = chatItem.querySelector(".chat-button");
+    const pinChatButton = chatItem.querySelector(".pin-chat-button");
     const deleteChatButton = chatItem.querySelector(".delete-chat-button");
 
+    showChatPin(chatItem, chat.pinned === true);
     chatButton.addEventListener("click", () => openSavedChat(chat, chatItem));
+    pinChatButton.addEventListener("click", () => changeChatPin(chat, chatItem));
     deleteChatButton.addEventListener("click", () => askToDeleteChat(chat, chatItem));
     return chatItem;
 }

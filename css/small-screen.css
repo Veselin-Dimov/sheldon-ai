@@ -131,6 +131,10 @@
     min-height: 44px;
   }
 
+  .chat-item {
+    grid-template-columns: 1fr 44px 44px;
+  }
+
   .chat-action {
     display: flex;
   }
