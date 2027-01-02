@@ -2,7 +2,7 @@ const attachedFilePanel = document.getElementById("attachedFilePanel");
 const attachedFileName = document.getElementById("attachedFileName");
 const attachedFileStatus = document.getElementById("attachedFileStatus");
 const removeFileButton = document.getElementById("removeFileButton");
-const FILE_SIZE_LIMIT = 50 * 1024 * 1024;
+const FILE_SIZE_LIMIT = 512 * 1024 * 1024;
 const FILE_FORMATS = {
     image: ["image/png", "image/jpeg", "image/webp"],
     video: ["video/mp4", "video/quicktime", "video/webm"],
@@ -29,7 +29,7 @@ async function getFileError(file) {
     }
 
     if (file.size > FILE_SIZE_LIMIT) {
-        return "The file can be up to 50 MB.";
+        return "The file can be up to 512 MB.";
     }
 
     return getLengthError(file, contentType);
