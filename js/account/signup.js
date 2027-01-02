@@ -38,7 +38,7 @@ async function sendAccount(account) {
         return;
     }
 
-    const response = await sendRequest("POST", "/auth/signup", account);
+    const response = await sendRequestWithCaptcha("/auth/signup", account);
 
     if (response.status === 409) {
         showInputError(emailInput, emailError, "This email already has an account.");

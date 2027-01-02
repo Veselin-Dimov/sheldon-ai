@@ -86,6 +86,12 @@ input::-ms-reveal {
   font-size: 14px;
 }
 
+.captcha {
+  display: flex;
+  justify-content: center;
+  min-height: 78px;
+}
+
 .account-error {
   margin-bottom: 8px;
   color: #ffc4cf;

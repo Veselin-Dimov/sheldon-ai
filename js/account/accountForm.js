@@ -33,7 +33,7 @@ function isAccountFormValid() {
         return false;
     }
 
-    return true;
+    return isCaptchaPassed();
 }
 
 function openChatPageWhenLoggedIn() {

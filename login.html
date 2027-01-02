@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/light-theme.css" media="(prefers-color-scheme: light)">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/small-screen.css">
+    <script src="https://js.hcaptcha.com/1/api.js?hl=en" defer></script>
 </head>
 
 <body class="account-page">
@@ -34,6 +35,9 @@
             </div>
             <p class="form-error" id="passwordError"></p>
 
+            <div class="captcha h-captcha" id="captchaBox" data-sitekey="26b0a518-e4fc-4842-b7d2-d4caf2ce3756" data-callback="saveCaptchaToken" data-expired-callback="clearCaptchaToken" data-error-callback="clearCaptchaToken"></div>
+            <p class="form-error" id="captchaError" role="alert"></p>
+
             <p class="account-error" id="accountError" role="alert" hidden></p>
             <button type="submit" class="account-submit-button main-button" id="accountSubmitButton">Log in</button>
             <p class="account-switch">No account yet? <a class="account-link" href="signup.html">Sign up</a></p>
@@ -43,6 +47,7 @@
 
     <script src="js/server/tokens.js"></script>
     <script src="js/account/accountValidation.js"></script>
+    <script src="js/account/captcha.js"></script>
     <script src="js/account/accountForm.js"></script>
     <script src="js/server/api.js"></script>
     <script src="js/account/login.js"></script>

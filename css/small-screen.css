@@ -88,6 +88,16 @@
   }
 }
 
+@media (width < 375px) {
+  .account-page {
+    padding: 8px;
+  }
+
+  .account-panel {
+    padding: 32px 10px;
+  }
+}
+
 @media (height < 480px) {
   .chat-header {
     height: 48px;
